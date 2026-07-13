@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vantage — Tech Blueprint Matcher</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2.7">
+</head>
+<body>
+    <!-- Grid Overlay Background -->
+    <div class="grid-overlay"></div>
+    <div class="glow-sphere green-glow"></div>
+    <div class="glow-sphere purple-glow"></div>
+
+    <div class="app-container">
+        <!-- Blueprint Header -->
+        <header class="blueprint-header">
+            <div class="logo-section">
+                <div class="terminal-logo">
+                    <span>&gt;_</span>
+                </div>
+                <div>
+                    <h1>VANTAGE <span class="blueprint-tag">SYSTEM v2.0</span></h1>
+                    <p class="subtitle">Diagnostic Skill-Gap Analyzer & Blueprint Matcher</p>
+                </div>
+            </div>
+            <div class="system-status">
+                <button id="theme-toggle" class="copy-btn" style="margin-right: 0.75rem; border-color: var(--card-border);">
+                    <span>[ THEME: CYBER ]</span>
+                </button>
+                <span class="pulse-indicator"></span>
+                <span class="status-code">SYS.STATUS: ACTIVE</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace-grid">
+            <!-- Left Side: Terminal Inputs -->
+            <section class="workspace-inputs">
+                <div class="terminal-card">
+                    <div class="card-bar">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="bar-title">SOURCE_PROFILE.TXT</span>
+                        <input type="file" id="cv-file-input" accept=".pdf,.txt" class="hidden" />
+                        <button id="cv-upload-trigger" class="copy-btn" style="margin-left: auto;">
+                            <span>[ Upload file ]</span>
+                        </button>
+                    </div>
+                    <div class="terminal-body">
+                        <textarea id="cv-input" placeholder="// Paste your resume / CV content here...&#10;// E.g., 'Developer with experience in Python, Git, and React...'"></textarea>
+                        <div class="textarea-counter" id="cv-counter">0 words // 0 chars</div>
+                    </div>
+                </div>
+
+                <div class="terminal-card">
+                    <div class="card-bar">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="bar-title">TARGET_JOB_DESCRIPTION.MD</span>
+                        <input type="file" id="jd-file-input" accept=".pdf,.txt" class="hidden" />
+                        <button id="jd-upload-trigger" class="copy-btn" style="margin-left: auto;">
+                            <span>[ Upload file ]</span>
+                        </button>
+                    </div>
+                    <div class="terminal-body">
+                        <textarea id="jd-input" placeholder="// Paste job description requirements here...&#10;// E.g., 'We require Python, FastAPI, Docker, and PostgreSQL...'"></textarea>
+                        <div class="textarea-counter" id="jd-counter">0 words // 0 chars</div>
+                    </div>
+                </div>
+
+                <!-- Launch Laser Scan & Reset Actions -->
+                <div class="action-buttons-group" style="display: grid; grid-template-columns: 3.5fr 1.5fr; gap: 0.75rem; margin-bottom: 1.25rem;">
+                    <button id="match-btn" class="scan-button">
+                        <span class="scan-text">EXECUTE BLUEPRINT SCAN</span>
+                        <span class="laser-beam"></span>
+                    </button>
+                    <button id="clear-btn" class="scan-button" style="border-color: var(--neon-amber); color: var(--neon-amber);">
+                        <span class="scan-text">CLEAR ALL</span>
+                    </button>
+                </div>
+
+                <!-- Interactive Presets -->
+                <div class="blueprint-card preset-card">
+                    <h3>LOAD SIMULATION CASE</h3>
+                    <div class="preset-pill-group">
+                        <button class="preset-btn-pill btn-high" id="preset-react-high">React JS Profile [Strong]</button>
+                        <button class="preset-btn-pill btn-low" id="preset-react-low">React vs Python [Gap]</button>
+                        <button class="preset-btn-pill btn-ds" id="preset-ds-high">Data Scientist [Match]</button>
+                        <button class="preset-btn-pill btn-pr" id="preset-pr-high">PR Specialist [Match]</button>
+                        <button class="preset-btn-pill btn-fin" id="preset-fin-low">Finance Analyst [Gap]</button>
+                    </div>
+                </div>
+
+                <!-- Left Side Active Results -->
+                <div id="left-results-active" class="hidden">
+                    <div class="blueprint-card optimization-card">
+                        <h3>RESUME EXPERIMENTAL BULLET COMPILER</h3>
+                        <p class="section-help">Click copy to save these tailored bullet points for your experience blocks:</p>
+                        <div id="bullet-recommendations" class="code-blocks-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Blueprint Dashboard -->
+            <section class="workspace-dashboard">
+                <!-- Idle Blueprint -->
+                <div id="results-idle" class="blueprint-card idle-card">
+                    <div class="diagnostic-grid">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+                    </div>
+                    <div class="idle-content">
+                        <div class="radar-scope">
+                            <div class="radar-line"></div>
+                            <div class="radar-cross"></div>
+                        </div>
+                        <h3>AWAITING SYSTEM INGESTION</h3>
+                        <p class="monospace-text">INPUT SOURCE_PROFILE AND TARGET_JOB ABOVE TO INITIALIZE COGNITIVE SKILL-GAP CALIBRATION.</p>
+                    </div>
+                </div>
+
+                <!-- Loading Diagnostic -->
+                <div id="results-loading" class="blueprint-card loading-card hidden">
+                    <div class="loader-line">
+                        <div class="loader-progress"></div>
+                    </div>
+                    <p class="monospace-text flashing-text">PARSING SYNTAX AND CALIBRATING SKILL OVERLAPS...</p>
+                </div>
+
+                <!-- Active Blueprint Analysis -->
+                <div id="results-active" class="hidden">
+                    
+                    <!-- Fit Score Laser Progress Bar Card -->
+                    <div class="blueprint-card diagnostic-summary">
+                        <div class="diagnostic-grid">
+                            <div class="corner top-left"></div>
+                            <div class="corner top-right"></div>
+                        </div>
+                        
+                        <div class="summary-meta">
+                            <span class="meta-label">DIAGNOSTIC VERDICT:</span>
+                            <span id="match-verdict" class="meta-value" style="margin-right: 1rem;">STRONG MATCH</span>
+                            <button id="export-btn" class="copy-btn" style="margin-left: auto;">
+                                <span>[ EXPORT REPORT ]</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Laser Match Gauge -->
+                        <div class="laser-gauge-wrapper">
+                            <div class="laser-gauge-value">
+                                <span id="match-percentage">0%</span>
+                                <span class="pct-sub">MATCH SCORE</span>
+                            </div>
+                            <div class="laser-track">
+                                <div id="laser-gauge-fill" class="laser-fill" style="width: 0%"></div>
+                                <div class="laser-glow"></div>
+                            </div>
+                            <div class="scale-ticks">
+                                <span>0%</span>
+                                <span>25%</span>
+                                <span>50%</span>
+                                <span>75%</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+
+                        <div class="scores-inline-grid">
+                            <div class="score-sub-box">
+                                <span class="score-label">Vocabulary Align</span>
+                                <span id="semantic-val" class="score-num font-mono">0%</span>
+                            </div>
+                            <div class="score-sub-box">
+                                <span class="score-label">Skill Cover Ratio</span>
+                                <span id="overlap-val" class="score-num font-mono">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Domain Channels -->
+                    <div class="blueprint-card categories-card">
+                        <h3>DOMAIN CALIBRATION MATRIX</h3>
+                        <div id="category-scores-container" class="channel-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Skills Matrix blocks (Code terminal style) -->
+                    <div class="blueprint-card skills-matrix-card">
+                        <h3>SKILL CLASSIFICATION MATRIX</h3>
+                        
+                        <div class="matrix-section">
+                            <span class="section-tag match">[✓] MATCHED_SKILLS (<span id="matched-count">0</span>)</span>
+                            <div id="matched-pills" class="matrix-badges">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="matrix-section">
+                            <span class="section-tag gap">[!] DETECTED_GAPS (<span id="missing-count">0</span>)</span>
+                            <span class="tag-desc">Interactive tags: Click on any gap to locate optimization recommendation.</span>
+                            <div id="missing-pills" class="matrix-badges">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="matrix-section">
+                            <span class="section-tag bonus">[+] BONUS_ASSETS (<span id="bonus-count">0</span>)</span>
+                            <div id="bonus-pills" class="matrix-badges">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Strong Verb Alternatives -->
+                    <div id="verb-analysis-card" class="blueprint-card verb-card hidden">
+                        <h3>VERB DYNAMICS COMPILER</h3>
+                        <p class="section-help">Swap weak passive terms with these high-impact compilations:</p>
+                        <div id="verb-gaps-container" class="verb-table">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="blueprint-footer">
+            <p>VANTAGE DIAGNOSTIC ENGINE // RUNNING LOCAL TF-IDF CALCULATIONS // STATIC BUILD COMPLETE</p>
+        </footer>
+    </div>
+    
+    <script src="app.js?v=2.9"></script>
+</body>
+</html>
